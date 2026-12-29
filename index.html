@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusGrid — Personal Productivity & Learning Assistant</title>
+  <meta name="description" content="Dark navy Personal Productivity & Learning Assistant for daily priorities, projects, academic study, French B2 learning, AI daily planning, and analytics." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='none' stroke='%23f59238' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%233b82f6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/design-system.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+  <div id="app-root" class="app-shell"></div>
+
+  <!-- Slide-Over Detail Drawer -->
+  <div id="drawer-backdrop" class="backdrop" role="dialog" aria-modal="true" aria-label="Item details">
+    <aside id="drawer-content" class="drawer"></aside>
+  </div>
+
+  <!-- Quick-Add Modal -->
+  <div id="modal-backdrop" class="backdrop is-center" role="dialog" aria-modal="true" aria-label="Quick add item">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 style="font-size:1.08rem;font-weight:700;color:#fff;">Quick Add Priority Item</h2>
+          <p class="section-sub">Add a task, project deliverable, study goal, or French drill</p>
+        </div>
+        <button type="button" class="icon-action-btn is-orange" style="width:34px;height:34px;" data-action="close-modal" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="quick-add-form">
+        <div class="modal-body">
+          <label class="field">
+            <span class="field-label">Title</span>
+            <input id="quick-title" class="input" type="text" placeholder="e.g., Review Operating Systems scheduler notes" required />
+          </label>
+          <div class="form-grid-2">
+            <label class="field">
+              <span class="field-label">Module</span>
+              <select id="quick-module" class="select">
+                <option value="Study">Study</option>
+                <option value="Projects">Projects</option>
+                <option value="French">French</option>
+                <option value="Daily Task">Daily Task</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Priority</span>
+              <select id="quick-priority" class="select">
+                <option value="normal">Normal Priority</option>
+                <option value="high">High Priority</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-grid-2">
+            <label class="field">
+              <span class="field-label">Status</span>
+              <select id="quick-status" class="select">
+                <option value="in-progress">In Progress</option>
+                <option value="active">Active</option>
+                <option value="ai-recommended">AI Recommended</option>
+                <option value="overdue">Overdue</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Context / Tag</span>
+              <input id="quick-context" class="input" type="text" placeholder="e.g., CS-402 · Room B12" />
+            </label>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost btn-sm" data-action="close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Create Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
